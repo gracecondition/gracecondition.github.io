@@ -3,9 +3,10 @@
        Falls back to the category Oculus when the page has no image. */ -}}
 {{- $page := .page -}}
 {{- $cat := .cat | default "security" -}}
+{{- $thumb := $page.Params.thumbnail | default $page.Params.image -}}
 {{- $contain := eq $page.Params.image_fit "contain" -}}
-{{- if $page.Params.image -}}
-<span class="entry-thumb{{ if $contain }} entry-thumb-contain{{ end }}" style="background-image: url('{{ $page.Params.image }}');" aria-hidden="true"></span>
+{{- if $thumb -}}
+<span class="entry-thumb{{ if $contain }} entry-thumb-contain{{ end }}" style="background-image: url('{{ $thumb }}');" aria-hidden="true"></span>
 {{- else -}}
 <span class="entry-thumb entry-thumb-empty" aria-hidden="true">{{ partial "cat-mark.html" (dict "cat" $cat "size" "lg") }}</span>
 {{- end -}}

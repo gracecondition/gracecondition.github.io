@@ -1,5 +1,6 @@
 {{- $fallback := .Get "fallback" -}}
-<div class="mermaid-wrapper" {{ if $fallback }}data-fallback="{{ $fallback }}"{{ end }}>
+{{- $wide := .Get "wide" -}}
+<div class="mermaid-wrapper{{ if $wide }} mermaid-wrapper--wide{{ end }}" {{ if $fallback }}data-fallback="{{ $fallback }}"{{ end }}>
     <div class="mermaid">
 {{- .Inner | safeHTML }}
     </div>

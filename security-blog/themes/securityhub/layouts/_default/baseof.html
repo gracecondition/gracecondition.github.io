@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
-    <!-- EMPYREAN: set the time of day before first paint (Nocturne is default) -->
+    <!-- Restore the saved theme before first paint (dark is the default). -->
     <script>
         (function () {
             try {
@@ -86,11 +86,9 @@
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..560&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ "css/style.css" | absURL }}">
-    <link rel="stylesheet" href="{{ "css/chroma.css" | absURL }}">
+    {{ $assetVersion := now.Unix }}
+    <link rel="stylesheet" href="{{ printf "css/style.css?v=%d" $assetVersion | absURL }}">
+    <link rel="stylesheet" href="{{ printf "css/chroma.css?v=%d" $assetVersion | absURL }}">
 
     {{ if .Site.Params.favicon }}
     <link rel="icon" href="{{ .Site.Params.favicon | absURL }}">
@@ -111,12 +109,12 @@
 
     <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
     <script>
-        // EMPYREAN Mermaid — fresco diagrams that follow the time of day.
+        // Diagram colors match the page's dark and light palettes.
         (function () {
             var dark = document.documentElement.getAttribute('data-theme') !== 'light';
             var fresco = dark
-                ? { bg: '#1F1A12', node: '#241E15', text: '#F0E9D8', border: '#D9B45C', line: '#7A7160', alt: '#191510' }
-                : { bg: '#FFFFFF', node: '#FBF9F2', text: '#211E18', border: '#B28A4A', line: '#A39B8A', alt: '#F5F1E8' };
+                ? { bg: '#181818', node: '#202020', text: '#E7E7E7', border: '#CCCCCC', line: '#989898', alt: '#282828' }
+                : { bg: '#FAFAFA', node: '#F0F0F0', text: '#242424', border: '#404040', line: '#686868', alt: '#E8E8E8' };
 
             mermaid.initialize({
                 startOnLoad: true,
@@ -131,7 +129,7 @@
                     secondaryColor: fresco.alt,
                     tertiaryColor: fresco.bg,
                     fontSize: '14px',
-                    fontFamily: 'Hanken Grotesk, ui-sans-serif, system-ui, sans-serif'
+                    fontFamily: '-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif'
                 },
                 flowchart: { useMaxWidth: true, htmlLabels: false, curve: 'basis' },
                 sequence: { useMaxWidth: true },

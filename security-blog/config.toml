@@ -15,9 +15,8 @@ theme = 'securityhub'
     lineNos = false
     lineNumbersInTable = false
     # Emit CSS classes (not inline colors) so code blocks can be theme-aware.
-    # Palettes live in themes/securityhub/static/css/chroma.css — regenerate with
-    #   hugo gen chromastyles --style=monokai   (dark / Nocturne)
-    #   hugo gen chromastyles --style=tango     (light / Day)
+    # Token selectors live in themes/securityhub/static/css/chroma.css;
+    # dark/light palettes use the --syntax-* variables in css/style.css.
     noClasses = false
     tabWidth = 4
 

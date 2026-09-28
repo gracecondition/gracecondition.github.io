@@ -1,2 +1,7 @@
 .DS_Store
-
+*.swp
+*.swo
+*~
+.hugo_build.lock
+/security-blog/public/
+/security-blog/resources/

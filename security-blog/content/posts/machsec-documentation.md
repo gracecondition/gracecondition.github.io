@@ -1,4 +1,5 @@
 ---
+scene: "analysis"
 title: "machsec - detecting XNU binary mitigations"
 date: 2025-10-10T14:00:00Z
 category: "analysis"

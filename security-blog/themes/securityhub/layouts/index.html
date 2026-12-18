@@ -1,10 +1,18 @@
 {{ define "main" }}
-<section class="hero-section">
-    <canvas id="hero-oculus-canvas" class="hero-oculus" aria-hidden="true"></canvas>
+{{ $latest := index (where .Site.RegularPages "Section" "posts") 0 }}
+<section class="hero-section has-art">
     <div class="hero-content">
-        <h1 class="hero-title">{{ .Site.Params.hero.title | default "Security Research & Analysis" }}</h1>
-        <p class="hero-subtitle">{{ .Site.Params.hero.subtitle | default "Exploring cybersecurity through research, analysis, and hands-on techniques" }}</p>
-        <a href="/posts/" class="cta-button">Explore Research</a>
+        <div>
+            <h1 class="hero-title">{{ .Site.Params.hero.title | default "Security Research & Analysis" }}</h1>
+            <p class="hero-subtitle">{{ .Site.Params.hero.subtitle | default "Exploring cybersecurity through research, analysis, and hands-on techniques" }}</p>
+            <a href="/posts/" class="cta-button">Explore Research</a>
+        </div>
+        {{ with $latest }}
+        <a class="hero-art blow" href="{{ .RelPermalink }}" aria-label="Latest: {{ .Title }}">
+            <svg class="art" data-fig="{{ partial "fig.html" . }}" role="img" aria-label="{{ .Title }}, exploded"></svg>
+            <span class="hero-art-cap">latest · {{ .Title }}</span>
+        </a>
+        {{ end }}
     </div>
 </section>
 

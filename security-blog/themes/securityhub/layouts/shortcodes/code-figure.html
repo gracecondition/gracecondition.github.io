@@ -1,6 +1,6 @@
 {{- $number := .Get "number" -}}
 {{- $caption := .Get "caption" -}}
-<figure class="code-figure{{ with .Get "tone" }} code-figure--{{ . }}{{ end }}">
+<figure class="code-figure{{ with .Get "tone" }} code-figure--{{ . }}{{ end }}{{ with .Get "diff" }} code-figure--diff{{ end }}">
     {{- .Page.RenderString (dict "display" "block") .Inner -}}
     <figcaption><strong>Figure {{ $number }}.</strong> {{ $caption | markdownify }}</figcaption>
 </figure>

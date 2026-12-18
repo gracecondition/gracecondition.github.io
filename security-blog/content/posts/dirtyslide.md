@@ -1,4 +1,5 @@
 ---
+scene: "slide"
 title: "DirtySlide - root on macOS from one missing bounds check"
 date: 2026-06-25T12:00:00Z
 draft: false

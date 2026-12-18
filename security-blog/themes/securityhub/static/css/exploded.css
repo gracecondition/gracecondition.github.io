@@ -1,0 +1,86 @@
+/* Exploded drawings, in the theme's greys. One accent (the theme's --fall) marks bugs and the exploit. */
+:root{
+  --x-c:#2c2c2c; --x-s4:#2a2a2a; --x-s3:#252525; --x-s2:#212121; --x-s1:#1d1d1d; --x-s0:#191919;
+  --x-dc:#3a3a3a; --x-d4:#3a3a3a; --x-d3:#333; --x-d2:#2d2d2d; --x-d1:#282828; --x-d0:#232323;
+  --x-gc:#5a5a5a; --x-g4:#545454; --x-g3:#4a4a4a; --x-g2:#424242; --x-g1:#3a3a3a; --x-g0:#333;
+  --x-line:#bdbdbd; --x-flow:#fff; --x-faint:#7a7a7a; --x-hot:#f2a0a0; --x-scr:#111; --x-tt:#d6d6d6;
+}
+html[data-theme="light"]{
+  --x-c:#fbfbfb; --x-s4:#f2f2f2; --x-s3:#e6e6e6; --x-s2:#dadada; --x-s1:#cdcdcd; --x-s0:#bfbfbf;
+  --x-dc:#3b3b3b; --x-d4:#3b3b3b; --x-d3:#333; --x-d2:#2c2c2c; --x-d1:#262626; --x-d0:#202020;
+  --x-gc:#d9d9d9; --x-g4:#cfcfcf; --x-g3:#c2c2c2; --x-g2:#b5b5b5; --x-g1:#a8a8a8; --x-g0:#9a9a9a;
+  --x-line:#2a2a2a; --x-flow:#111; --x-faint:#8a8a8a; --x-hot:#c8424f; --x-scr:#1c1c1c; --x-tt:#e6e6e6;
+}
+svg.art{display:block;width:100%;height:auto;overflow:visible}
+.art .c{fill:var(--x-c)} .art .s4{fill:var(--x-s4)} .art .s3{fill:var(--x-s3)} .art .s2{fill:var(--x-s2)} .art .s1{fill:var(--x-s1)} .art .s0{fill:var(--x-s0)}
+.art .c.md{fill:var(--x-dc)} .art .s4.md{fill:var(--x-d4)} .art .s3.md{fill:var(--x-d3)} .art .s2.md{fill:var(--x-d2)} .art .s1.md{fill:var(--x-d1)} .art .s0.md{fill:var(--x-d0)}
+.art .c.mg{fill:var(--x-gc)} .art .s4.mg{fill:var(--x-g4)} .art .s3.mg{fill:var(--x-g3)} .art .s2.mg{fill:var(--x-g2)} .art .s1.mg{fill:var(--x-g1)} .art .s0.mg{fill:var(--x-g0)}
+.art .c.mw{fill:var(--x-c);fill-opacity:.55}
+.art .ol{fill:none;stroke:var(--x-line);stroke-width:calc(var(--k,1)*1px);stroke-linejoin:round;stroke-linecap:round}
+.art .dl{fill:none;stroke:var(--x-line);stroke-width:calc(var(--k,1)*.7px)}
+.art .bar{fill:var(--x-faint);opacity:.4}
+.art .key{fill:var(--x-c);stroke:var(--x-line);stroke-width:calc(var(--k,1)*.4px)}
+.art .well{fill:var(--x-line);fill-opacity:.06;stroke:var(--x-line);stroke-width:calc(var(--k,1)*.5px)}
+.art .tl{fill:none;stroke:var(--x-line);stroke-width:calc(var(--k,1)*.7px)}
+.art .slot{fill:none;stroke:var(--x-faint);stroke-width:calc(var(--k,1)*.7px);stroke-dasharray:calc(var(--k,1)*5px) calc(var(--k,1)*4px)}
+.art .scr{fill:var(--x-scr)} .art .win{fill:none;stroke:var(--x-faint);stroke-width:calc(var(--k,1)*.7px)} .art .wl{stroke:var(--x-faint);stroke-width:calc(var(--k,1)*.5px)}
+.art .tt{fill:var(--x-tt);font:500 12px var(--font-mono)}
+.art .ft{fill:var(--x-line);font:600 11px var(--font-mono)}
+.art .bub{fill:#555} .art .bub.me{fill:var(--x-hot)}
+.art .kh{fill:var(--x-scr);stroke:var(--x-faint);stroke-width:calc(var(--k,1)*1px)}
+.art .crk{fill:var(--x-hot);stroke:none}
+.art .ax{fill:none;stroke:var(--x-faint);stroke-width:calc(var(--k,1)*.6px);stroke-dasharray:calc(var(--k,1)*14px) calc(var(--k,1)*4px) calc(var(--k,1)*2px) calc(var(--k,1)*4px)}
+.art .dh{fill:none;stroke:var(--x-faint);stroke-width:calc(var(--k,1)*.6px);stroke-dasharray:calc(var(--k,1)*3px) calc(var(--k,1)*4px)}
+.art .xl{fill:none;stroke:var(--x-hot);stroke-width:calc(var(--k,1)*1.6px);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1}
+.art .xa{fill:var(--x-hot);opacity:0}
+.art .xd{fill:none;stroke:var(--x-hot);stroke-width:calc(var(--k,1)*2px);stroke-linecap:round;stroke-dasharray:0 calc(var(--k,1)*6px);opacity:0}
+/* the poisoned data: one bright line that runs through the parts, flowing in once the stack has settled */
+.art .fl{fill:none;stroke:var(--x-flow);stroke-width:calc(var(--k,1)*1.8px);stroke-linecap:round;stroke-dasharray:calc(var(--k,1)*14px) calc(var(--k,1)*4px);animation:x-run 1.1s linear infinite}
+@keyframes x-run{to{stroke-dashoffset:calc(var(--k,1)*-18px)}}
+.art .fv{r:calc(var(--k,1)*3.6px);fill:var(--x-c);stroke:var(--x-flow);stroke-width:calc(var(--k,1)*1.6px)}
+.art .fa{fill:var(--x-flow)}
+.art :is(.fl,.fv,.fa){opacity:0;transition:opacity .25s calc(.1s + var(--i,0)*.07s)}
+.art.on :is(.fl,.fv,.fa){opacity:1}
+@media (prefers-reduced-motion:reduce){.art .fl{animation:none}.art :is(.fl,.fv,.fa){opacity:1!important;transition:none!important}}
+.art .nd{fill:var(--x-line)}
+.art .ld{fill:none;stroke:var(--x-faint);stroke-width:calc(var(--k,1)*.6px)}
+.art .lb{fill:var(--x-line);font:600 calc(var(--k,1)*11px) var(--font-mono);letter-spacing:.04em}
+.art .ls{fill:var(--x-faint);font:400 calc(var(--k,1)*11.5px) var(--font-text)}
+.art.on .xl{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s cubic-bezier(.65,0,.25,1) .5s}
+.art.on .xa,.art.on .xd{opacity:1;transition:opacity .5s 1.8s}
+/* parts explode along (--ux,--uy): straight up by default, along the drawing's axis where a scene sets it */
+.art .ex{transform:translate(calc(var(--d)*var(--ux,0px)),calc(var(--d)*var(--uy,-26px)));transition:transform .9s cubic-bezier(.2,.75,.2,1)}
+.art.on .ex{transform:none}
+.art.threaded .ex{transform:none} /* threaded drawings start assembled: the line is drawn in place, so parts must be too */
+.art.on:not(.threaded):hover .ex,.blow:hover .art.on:not(.threaded) .ex{ /* a threaded drawing stays assembled, so the line stays on its parts */
+  transform:translate(calc(var(--d)*var(--ux,0px)*1.46),calc(var(--d)*var(--uy,-26px)*1.46))}
+@media (prefers-reduced-motion:reduce){.art .xl{stroke-dashoffset:0!important;transition:none!important}.art .xa,.art .xd{opacity:1!important}.art .ex{transform:none!important;transition:none!important}}
+
+/* placement */
+.hero-section.has-art .hero-content{max-width:var(--max-width);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}
+.hero-art{display:block;color:inherit;text-decoration:none}
+.hero-art .art{max-height:560px}
+.hero-art-cap{display:block;margin-top:10px;text-align:center;font:400 12px var(--font-mono);color:var(--ink-3)}
+.post-art{margin:0 0 32px;padding:20px 12px 8px;border:1px solid var(--line-2);border-radius:var(--radius-md)}
+.post-art .art{max-height:640px}
+@media (max-width:860px){.hero-section.has-art .hero-content{grid-template-columns:1fr}}
+
+/* entry rows: a drawing instead of a thumbnail */
+.entry:has(.entry-art){grid-template-columns:210px minmax(0,1fr);gap:28px;align-items:center}
+.entry-thumb.entry-art{width:210px;height:150px;margin:0;padding:8px;background:var(--marble);overflow:visible}
+.entry-art .art{width:100%;height:100%}
+.entry-art .art .lb,.entry-art .art .ls,.entry-art .art .ld,.entry-art .art .nd,.entry-art .art .fv{display:none} /* ponytail: callouts only where the drawing is big enough */
+.entry:hover .art.on:not(.threaded) .ex{transform:translate(calc(var(--d)*var(--ux,0px)*1.46),calc(var(--d)*var(--uy,-26px)*1.46))}
+@media (max-width:640px){
+  .entry:has(.entry-art){grid-template-columns:1fr;gap:16px}
+  .entry-thumb.entry-art{width:100%;height:190px}
+}
+
+/* mermaid: data flowing along every edge */
+.mermaid .flowchart-link,.mermaid .edgePath .path,.mermaid .messageLine0,.mermaid .messageLine1{stroke-dasharray:2 6!important;stroke-linecap:round;animation:x-flow .8s linear infinite}
+@keyframes x-flow{to{stroke-dashoffset:-8}}
+@media (prefers-reduced-motion:reduce){.mermaid .flowchart-link,.mermaid .edgePath .path,.mermaid .messageLine0,.mermaid .messageLine1{animation:none}}
+/* mermaid: red (bug) nodes get a running dotted outline */
+.mermaid .x-hot :is(rect,polygon,path,circle){stroke-dasharray:3 4!important;stroke-width:1.6px!important;animation:x-ants .8s linear infinite}
+@keyframes x-ants{to{stroke-dashoffset:-7}}
+@media (prefers-reduced-motion:reduce){.mermaid .x-hot :is(rect,polygon,path,circle){animation:none}}

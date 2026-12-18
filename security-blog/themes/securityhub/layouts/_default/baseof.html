@@ -89,6 +89,7 @@
     {{ $assetVersion := now.Unix }}
     <link rel="stylesheet" href="{{ printf "css/style.css?v=%d" $assetVersion | absURL }}">
     <link rel="stylesheet" href="{{ printf "css/chroma.css?v=%d" $assetVersion | absURL }}">
+    <link rel="stylesheet" href="{{ printf "css/exploded.css?v=%d" $assetVersion | absURL }}">
 
     {{ if .Site.Params.favicon }}
     <link rel="icon" href="{{ .Site.Params.favicon | absURL }}">
@@ -139,6 +140,7 @@
     </script>
     <script src="{{ "js/oculus.js" | absURL }}"></script>
     <script src="{{ "js/main.js" | absURL }}"></script>
+    <script src="{{ printf "js/exploded.js?v=%d" $assetVersion | absURL }}"></script>
     {{ block "scripts" . }}{{ end }}
 </body>
 </html>

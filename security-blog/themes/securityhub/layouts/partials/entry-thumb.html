@@ -1,12 +1,4 @@
-{{- /* EMPYREAN: the small gilt-framed thumbnail at the head of an entry row.
-       Usage: {{ partial "entry-thumb.html" (dict "page" . "cat" $cat) }}
-       Falls back to the category Oculus when the page has no image. */ -}}
+{{- /* The drawing at the head of an entry row: the post's device, exploded on hover.
+       Usage: {{ partial "entry-thumb.html" (dict "page" . "cat" $cat) }} */ -}}
 {{- $page := .page -}}
-{{- $cat := .cat | default "security" -}}
-{{- $thumb := $page.Params.thumbnail | default $page.Params.image -}}
-{{- $contain := eq $page.Params.image_fit "contain" -}}
-{{- if $thumb -}}
-<span class="entry-thumb{{ if $contain }} entry-thumb-contain{{ end }}" style="background-image: url('{{ $thumb }}');" aria-hidden="true"></span>
-{{- else -}}
-<span class="entry-thumb entry-thumb-empty" aria-hidden="true">{{ partial "cat-mark.html" (dict "cat" $cat "size" "lg") }}</span>
-{{- end -}}
+<span class="entry-thumb entry-art" aria-hidden="true"><svg class="art" data-fig="{{ partial "fig.html" $page }}"></svg></span>

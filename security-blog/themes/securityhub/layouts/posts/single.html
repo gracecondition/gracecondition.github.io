@@ -3,6 +3,7 @@
     {{ partial "toc-sidebar.html" . }}
 
     <article class="single-post">
+        <figure class="post-art blow"><svg class="art" data-fig="{{ partial "fig.html" . }}" role="img" aria-label="{{ .Title }}, exploded"></svg></figure>
         <header class="post-header">
             <div class="post-meta-badge">
                 {{ if eq .Params.category "research" }}

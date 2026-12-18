@@ -1,0 +1,7 @@
+{{- /* Which drawing a page gets: front matter `scene:` mapped onto the figures in exploded.js.
+       Figures: phase (page + iframe + JSC + WebCore + dyld), dirty (terminal + slide page + kernel + page table + memory),
+       wrap (shell + kTLS ring + page cache + disk), mach (binary under a lens), ctf (terminal + binaries + flag). */ -}}
+{{- $map := dict "engine" "phase" "browser" "phase" "slide" "dirty" "kernel" "dirty" "wrap" "wrap" "analysis" "mach" "essay" "mach" "vm" "ctf" "ctf" "ctf" -}}
+{{- $s := cond (eq .Section "ctf") "ctf" "kernel" -}}
+{{- with .Params.scene }}{{ $s = . }}{{ end -}}
+{{- return (index $map $s | default "mach") -}}

@@ -1,4 +1,5 @@
 ---
+scene: "engine"
 title: "PhaseShift: Arbitrary Code Execution in Safari Technology Preview"
 date: 2026-09-28
 category: "research"

@@ -16,6 +16,10 @@
     background: color-mix(in srgb, var(--syntax-inserted) 18%, transparent);
     box-shadow: inset 3px 0 var(--syntax-inserted);
 }
+/* diff="true": a +/- gutter on the highlighted lines, so a diff keeps its language's colours */
+.post-body .code-figure--diff .chroma .line::before { content: " "; flex: none; width: 3ch; padding-left: 1ch; box-sizing: border-box; font-weight: 700; }
+.post-body .code-figure--diff .chroma .hl::before { content: "-"; color: var(--syntax-deleted); }
+.post-body .code-figure--diff.code-figure--fixed .chroma .hl::before { content: "+"; color: var(--syntax-inserted); }
 .post-body .chroma :is(.c, .ch, .cm, .c1, .cs, .cpf, .go, .gp) { color: var(--syntax-comment); font-style: italic; }
 .post-body .chroma :is(.k, .kc, .kd, .kn, .kp, .kr, .o, .ow, .nt, .cp) { color: var(--syntax-keyword); }
 .post-body .chroma :is(.s, .sa, .sb, .sc, .dl, .sd, .s2, .sh, .si, .sx, .sr, .s1, .ss, .ld) { color: var(--syntax-string); }
